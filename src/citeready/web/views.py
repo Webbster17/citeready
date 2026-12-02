@@ -55,10 +55,12 @@ body {
   border-radius: 12px;
   padding: 20px 22px;
   margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.04);
 }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+#pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
 .btn {
   display: inline-block;
   background: var(--accent);
@@ -70,10 +72,86 @@ body {
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
+  transition: background 0.15s ease, transform 0.1s ease;
 }
 .btn:hover { background: var(--accent-dark); }
 .btn-secondary { background: #0f172a; }
 .btn-secondary:hover { background: #1e293b; }
+.btn-ghost {
+  background: #f1f5f9;
+  color: var(--ink);
+  border: 1px solid #cbd5e1;
+}
+.btn-ghost:hover { background: #e2e8f0; }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.chip-btn {
+  background: #f1f5f9;
+  color: var(--ink);
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip-btn:hover { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+.tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab-btn {
+  background: #f1f5f9;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.kpi-val { font-size: 26px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+.popular-card {
+  border: 2px solid var(--accent);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.14);
+}
+.popular-pill {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.progress-track {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0 10px;
+}
+.progress-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.code-preview {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
 input[type="text"], input[type="url"], input[type="email"], select {
   width: 100%;
   padding: 10px 12px;
@@ -82,7 +160,14 @@ input[type="text"], input[type="url"], input[type="email"], select {
   font-size: 14px;
   background: #ffffff;
   color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
+input[type="text"]:focus, input[type="url"]:focus, input[type="email"]:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
 .field { margin-bottom: 12px; }
 .disclaimer {
@@ -136,10 +221,14 @@ def render_landing_html(config: Any) -> str:
         price_str = f"${p['unit_amount'] // 100}"
         if p.get("interval"):
             price_str = f"{price_str}/{p['interval']}"
+        is_popular = p["id"] == "agency_pro_monthly"
+        card_cls = "card popular-card" if is_popular else "card"
+        popular_badge = '<span class="popular-pill">MOST POPULAR &middot; BEST ROI</span>' if is_popular else ""
         plan_cards_html.append(
             f"""
-            <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="{card_cls}" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
               <div>
+                {popular_badge}
                 <div style="font-size:13px;font-weight:700;color:#2563eb;text-transform:uppercase;">{esc(p['mode'])}</div>
                 <h3 style="margin:6px 0 4px;">{esc(p['name'])}</h3>
                 <div style="font-size:28px;font-weight:800;margin:6px 0 10px;">{esc(price_str)}</div>
@@ -208,8 +297,63 @@ def render_landing_html(config: Any) -> str:
         </div>
         <button type="submit" class="btn">Run Free 3-Check Preview</button>
       </form>
+      <div class="chip-row">
+        <span class="muted" style="font-size:12.5px;font-weight:600;">Try a live sample:</span>
+        <button type="button" class="chip-btn sample-url-chip" data-url="https://heardmarketing.io">heardmarketing.io</button>
+        <button type="button" class="chip-btn sample-url-chip" data-url="https://austinsdentist.com">austinsdentist.com</button>
+        <button type="button" class="chip-btn sample-url-chip" data-url="https://rejuvenateaustin.com">rejuvenateaustin.com</button>
+      </div>
       <div id="preview-status" class="muted" style="margin-top:10px;"></div>
       <div id="preview-results" style="margin-top:14px;"></div>
+    </section>
+
+    <section class="card" id="fixpack-showcase">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="margin:0;">What&rsquo;s Inside Every Fix Pack</h2>
+        <button type="button" id="copy-showcase-btn" class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px;">Copy Snippet</button>
+      </div>
+      <p class="muted" style="margin-top:0;">Every paid audit or subscription unlocks tailored, copy-paste-ready deployment files for the audited domain.</p>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-fp-tab="llms">llms.txt</button>
+        <button type="button" class="tab-btn" data-fp-tab="robots">robots.txt AI Patch</button>
+        <button type="button" class="tab-btn" data-fp-tab="jsonld">Schema.org JSON-LD</button>
+      </div>
+      <pre class="code-preview"><code id="showcase-code"></code></pre>
+    </section>
+
+    <section class="card" id="roi-calculator">
+      <h2 style="margin-top:0;">Agency ROI Calculator</h2>
+      <p class="muted" style="margin-top:0;">Estimate monthly revenue and net margin on the <strong>Agency Pro ($99/mo)</strong> plan.</p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label for="roi-audits">Client Audits Sold / Month: <strong id="roi-audits-label">5</strong></label>
+            <input id="roi-audits" type="range" min="1" max="30" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="roi-price">Price Charged Per Audit: <strong id="roi-price-label">$299</strong></label>
+            <input id="roi-price" type="range" min="149" max="999" step="50" value="299">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly Revenue</div>
+            <div class="kpi-val" id="roi-revenue">$1,495</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Agency Pro Cost</div>
+            <div class="kpi-val">$99</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Monthly Profit</div>
+            <div class="kpi-val" id="roi-profit" style="color:#166534;">$1,396</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ROI Multiple</div>
+            <div class="kpi-val" id="roi-multiple" style="color:#2563eb;">15.1x</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -218,7 +362,7 @@ def render_landing_html(config: Any) -> str:
         <label for="checkout-email">Customer Email for Checkout &amp; Fix-Pack Delivery</label>
         <input id="checkout-email" type="email" placeholder="founder@company.com" value="">
       </div>
-      <div class="grid-3" id="pricing-grid">
+      <div id="pricing-grid">
         {''.join(plan_cards_html)}
       </div>
       <div id="checkout-status" style="margin-top:14px;"></div>
@@ -254,6 +398,108 @@ def render_landing_html(config: Any) -> str:
       return "badge badge-fail";
     }}
 
+    function gradeBadgeClass(grade) {{
+      const g = String(grade || "F").toUpperCase();
+      if (g === "A" || g === "B") return "badge badge-pass";
+      if (g === "C") return "badge badge-warn";
+      return "badge badge-fail";
+    }}
+
+    const SAMPLE_SNIPPETS = {{
+      llms: [
+        "# Austin Dental Studio",
+        "> Cosmetic dentistry & porcelain veneers in Austin, TX.",
+        "",
+        "## Core Services",
+        "- Porcelain Veneers & Smile Design: https://austindental.studio/veneers",
+        "- Dental Implants & Full-Arch Care: https://austindental.studio/implants",
+        "- Book Consultation: https://austindental.studio/book"
+      ].join("\\n"),
+      robots: [
+        "User-agent: GPTBot",
+        "Allow: /",
+        "User-agent: OAI-SearchBot",
+        "Allow: /",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "Sitemap: https://austindental.studio/sitemap.xml"
+      ].join("\\n"),
+      jsonld: [
+        "<script type=\\"application/ld+json\\">",
+        "{{",
+        "  \\"@context\\": \\"https://schema.org\\",",
+        "  \\"@type\\": \\"Dentist\\",",
+        "  \\"name\\": \\"Austin Dental Studio\\",",
+        "  \\"url\\": \\"https://austindental.studio/\\",",
+        "  \\"telephone\\": \\"+1-512-555-0194\\"",
+        "}}",
+        "</scr" + "ipt>"
+      ].join("\\n")
+    }};
+
+    const showcaseCode = document.getElementById("showcase-code");
+    const copyShowcaseBtn = document.getElementById("copy-showcase-btn");
+    if (showcaseCode) {{
+      showcaseCode.textContent = SAMPLE_SNIPPETS.llms;
+    }}
+    document.querySelectorAll("[data-fp-tab]").forEach(function (tab) {{
+      tab.addEventListener("click", function () {{
+        const key = tab.getAttribute("data-fp-tab") || "llms";
+        document.querySelectorAll("[data-fp-tab]").forEach(function (b) {{
+          b.classList.toggle("active", b === tab);
+        }});
+        if (showcaseCode) {{
+          showcaseCode.textContent = SAMPLE_SNIPPETS[key] || SAMPLE_SNIPPETS.llms;
+        }}
+      }});
+    }});
+    if (copyShowcaseBtn && showcaseCode) {{
+      copyShowcaseBtn.addEventListener("click", function () {{
+        const txt = showcaseCode.textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {{
+          navigator.clipboard.writeText(txt).then(function () {{
+            copyShowcaseBtn.textContent = "Copied!";
+            setTimeout(function () {{ copyShowcaseBtn.textContent = "Copy Snippet"; }}, 1800);
+          }}).catch(function () {{}});
+        }}
+      }});
+    }}
+
+    document.querySelectorAll(".sample-url-chip").forEach(function (chip) {{
+      chip.addEventListener("click", function () {{
+        const sampleUrl = chip.getAttribute("data-url") || "";
+        if (sampleUrl) {{
+          previewUrl.value = sampleUrl;
+          previewUrl.focus();
+        }}
+      }});
+    }});
+
+    const roiAudits = document.getElementById("roi-audits");
+    const roiPrice = document.getElementById("roi-price");
+    function updateRoi() {{
+      if (!roiAudits || !roiPrice) return;
+      const audits = Number(roiAudits.value) || 5;
+      const price = Number(roiPrice.value) || 299;
+      const revenue = audits * price;
+      const cost = 99;
+      const profit = revenue - cost;
+      const mult = (revenue / cost).toFixed(1) + "x";
+      const fmt = function (n) {{ return "$" + Math.round(n).toLocaleString("en-US"); }};
+      document.getElementById("roi-audits-label").textContent = String(audits);
+      document.getElementById("roi-price-label").textContent = fmt(price);
+      document.getElementById("roi-revenue").textContent = fmt(revenue);
+      document.getElementById("roi-profit").textContent = fmt(profit);
+      document.getElementById("roi-multiple").textContent = mult;
+    }}
+    if (roiAudits && roiPrice) {{
+      roiAudits.addEventListener("input", updateRoi);
+      roiPrice.addEventListener("input", updateRoi);
+      updateRoi();
+    }}
+
     previewForm.addEventListener("submit", async function (ev) {{
       ev.preventDefault();
       clearNode(previewResults);
@@ -270,11 +516,51 @@ def render_landing_html(config: Any) -> str:
           return;
         }}
         previewStatus.textContent = "Preview complete for " + (data.final_url || data.url || "");
-        const summary = document.createElement("div");
-        summary.style.marginBottom = "10px";
-        summary.style.fontWeight = "700";
-        summary.textContent = "Overall Score: " + safeScore(data.overall_score) + "/100 (Grade " + (data.grade || "F") + ")";
-        previewResults.appendChild(summary);
+        const scoreNum = Number.isFinite(Number(data.overall_score)) ? Math.max(0, Math.min(100, Math.round(Number(data.overall_score)))) : 0;
+        const gradeStr = String(data.grade || "F");
+
+        const summaryCard = document.createElement("div");
+        summaryCard.className = "card";
+        summaryCard.style.padding = "14px";
+        summaryCard.style.marginBottom = "12px";
+
+        const topRow = document.createElement("div");
+        topRow.style.display = "flex";
+        topRow.style.justifyContent = "space-between";
+        topRow.style.alignItems = "center";
+        topRow.style.gap = "10px";
+        topRow.style.flexWrap = "wrap";
+
+        const scoreLabel = document.createElement("strong");
+        scoreLabel.textContent = "Overall Score: " + String(scoreNum) + "/100";
+        const gradeBadge = document.createElement("span");
+        gradeBadge.className = gradeBadgeClass(gradeStr);
+        gradeBadge.textContent = "Grade " + gradeStr;
+        topRow.appendChild(scoreLabel);
+        topRow.appendChild(gradeBadge);
+
+        const track = document.createElement("div");
+        track.className = "progress-track";
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = String(scoreNum) + "%";
+        track.appendChild(fill);
+
+        const ctaBtn = document.createElement("button");
+        ctaBtn.type = "button";
+        ctaBtn.className = "btn";
+        ctaBtn.textContent = "Unlock Full 20-Check Audit & Fix Pack";
+        ctaBtn.addEventListener("click", function () {{
+          const grid = document.getElementById("pricing-grid");
+          if (grid && grid.scrollIntoView) {{
+            grid.scrollIntoView({{ behavior: "smooth" }});
+          }}
+        }});
+
+        summaryCard.appendChild(topRow);
+        summaryCard.appendChild(track);
+        summaryCard.appendChild(ctaBtn);
+        previewResults.appendChild(summaryCard);
 
         const checks = Array.isArray(data.checks) ? data.checks : [];
         checks.forEach(function (chk) {{
@@ -425,6 +711,25 @@ def render_dashboard_html(config: Any) -> str:
       </div>
     </nav>
 
+    <div class="grid-4" id="dashboard-kpis" style="margin-bottom:18px;">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Audits</div>
+        <div class="kpi-val" id="kpi-total-audits">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Score / 100</div>
+        <div class="kpi-val" id="kpi-avg-score">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">High-Opportunity (&lt; 70)</div>
+        <div class="kpi-val" id="kpi-high-opp">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Widget Leads</div>
+        <div class="kpi-val" id="kpi-total-leads">0</div>
+      </div>
+    </div>
+
     <div class="grid-2">
       <section class="card">
         <h2 style="margin-top:0;">Run Full Client Audit</h2>
@@ -487,7 +792,20 @@ def render_dashboard_html(config: Any) -> str:
     </div>
 
     <section class="card">
-      <h2 style="margin-top:0;">Recent Audits &amp; White-Label Exports</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <h2 style="margin:0;">Recent Audits &amp; White-Label Exports</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="audit-filter-input" type="text" placeholder="Filter audits by URL or ID..." style="width:240px;">
+          <select id="audit-grade-filter" style="width:140px;">
+            <option value="">All Grades</option>
+            <option value="A">Grade A</option>
+            <option value="B">Grade B</option>
+            <option value="C">Grade C</option>
+            <option value="D">Grade D</option>
+            <option value="F">Grade F</option>
+          </select>
+        </div>
+      </div>
       <div id="audits-list" class="muted">Loading audits...</div>
     </section>
 
@@ -530,6 +848,15 @@ def render_dashboard_html(config: Any) -> str:
       </div>
     </section>
 
+    <section class="card" id="embed-snippet-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="margin:0;">Embed Lead-Capture Widget</h2>
+        <button type="button" id="copy-embed-btn" class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px;">Copy Embed Code</button>
+      </div>
+      <p class="muted" style="margin-top:0;">Paste this script tag on any agency or client site to capture scored leads directly into the table above.</p>
+      <pre class="code-preview"><code id="embed-snippet-code"></code></pre>
+    </section>
+
     <div class="disclaimer">
       <strong>Accessibility Triage Scope:</strong> {esc(WCAG_TRIAGE_DISCLAIMER)}
     </div>
@@ -567,14 +894,59 @@ def render_dashboard_html(config: Any) -> str:
       setInputValue(document.getElementById("brand-cta-url"), brand.cta_url || "");
     }}
 
-    function renderAuditList(audits) {{
+    let allAudits = [];
+
+    function gradeBadgeClass(grade) {{
+      const g = String(grade || "F").toUpperCase();
+      if (g === "A" || g === "B") return "badge badge-pass";
+      if (g === "C") return "badge badge-warn";
+      return "badge badge-fail";
+    }}
+
+    function updateAuditKpis(audits) {{
+      const totalEl = document.getElementById("kpi-total-audits");
+      const avgEl = document.getElementById("kpi-avg-score");
+      const oppEl = document.getElementById("kpi-high-opp");
+      const count = Array.isArray(audits) ? audits.length : 0;
+      let sum = 0;
+      let highOpp = 0;
+      if (Array.isArray(audits)) {{
+        audits.forEach(function (a) {{
+          const sc = Number.isFinite(Number(a.overall_score)) ? Number(a.overall_score) : 0;
+          sum += sc;
+          if (sc < 70) highOpp += 1;
+        }});
+      }}
+      if (totalEl) totalEl.textContent = String(count);
+      if (avgEl) avgEl.textContent = count > 0 ? String(Math.round(sum / count)) : "0";
+      if (oppEl) oppEl.textContent = String(highOpp);
+    }}
+
+    function renderFilteredAudits() {{
       const box = document.getElementById("audits-list");
+      const qInput = document.getElementById("audit-filter-input");
+      const gSelect = document.getElementById("audit-grade-filter");
+      const q = qInput ? String(qInput.value || "").trim().toLowerCase() : "";
+      const gradeFilter = gSelect ? String(gSelect.value || "").trim().toUpperCase() : "";
+
       clearNode(box);
-      if (!Array.isArray(audits) || audits.length === 0) {{
+      if (!Array.isArray(allAudits) || allAudits.length === 0) {{
         box.textContent = "No audits recorded yet.";
         return;
       }}
-      audits.forEach(function (a) {{
+      const filtered = allAudits.filter(function (a) {{
+        const urlText = String(a.final_url || a.url || "").toLowerCase();
+        const idText = String(a.audit_id || "").toLowerCase();
+        const gradeVal = String(a.grade || "F").toUpperCase();
+        if (q && urlText.indexOf(q) === -1 && idText.indexOf(q) === -1) return false;
+        if (gradeFilter && gradeVal !== gradeFilter) return false;
+        return true;
+      }});
+      if (filtered.length === 0) {{
+        box.textContent = "No matching audits found.";
+        return;
+      }}
+      filtered.forEach(function (a) {{
         const row = document.createElement("div");
         row.style.padding = "10px 0";
         row.style.borderBottom = "1px solid #e2e8f0";
@@ -584,24 +956,38 @@ def render_dashboard_html(config: Any) -> str:
         row.style.flexWrap = "wrap";
 
         const info = document.createElement("div");
+        const titleRow = document.createElement("div");
+        titleRow.style.display = "flex";
+        titleRow.style.alignItems = "center";
+        titleRow.style.gap = "8px";
+        titleRow.style.flexWrap = "wrap";
+
         const title = document.createElement("strong");
-        title.textContent = String(a.final_url || a.url || "") + " — " + safeNum(a.overall_score) + "/100 (Grade " + String(a.grade || "F") + ")";
+        title.textContent = String(a.final_url || a.url || "");
+        const badge = document.createElement("span");
+        badge.className = gradeBadgeClass(a.grade);
+        badge.textContent = safeNum(a.overall_score) + "/100 (Grade " + String(a.grade || "F") + ")";
+        titleRow.appendChild(title);
+        titleRow.appendChild(badge);
+
         const meta = document.createElement("div");
         meta.className = "muted";
         meta.textContent = "ID: " + String(a.audit_id || "") + " | Mode: " + String(a.summary_mode || "deterministic");
-        info.appendChild(title);
+        info.appendChild(titleRow);
         info.appendChild(meta);
 
         const links = document.createElement("div");
         links.style.display = "flex";
         links.style.gap = "8px";
         links.style.alignItems = "center";
+        links.style.flexWrap = "wrap";
 
         const aid = encodeURIComponent(String(a.audit_id || ""));
         const custEmail = String(a.customer_email || "").trim();
+        const reportPath = "/api/audits/" + aid + "/report.html";
         const zipHref = "/api/audits/" + aid + "/fixpack.zip" + (custEmail ? ("?email=" + encodeURIComponent(custEmail)) : "");
         [
-          ["HTML Report", "/api/audits/" + aid + "/report.html"],
+          ["HTML Report", reportPath],
           ["Markdown", "/api/audits/" + aid + "/report.md"],
           ["Fix Pack ZIP", zipHref]
         ].forEach(function (pair) {{
@@ -614,17 +1000,118 @@ def render_dashboard_html(config: Any) -> str:
           links.appendChild(link);
         }});
 
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-ghost";
+        copyBtn.style.padding = "6px 10px";
+        copyBtn.style.fontSize = "12px";
+        copyBtn.textContent = "Copy Report URL";
+        copyBtn.addEventListener("click", function () {{
+          const fullUrl = (window.location && window.location.origin ? window.location.origin : "") + reportPath;
+          if (navigator.clipboard && navigator.clipboard.writeText) {{
+            navigator.clipboard.writeText(fullUrl).then(function () {{
+              copyBtn.textContent = "Copied!";
+              setTimeout(function () {{ copyBtn.textContent = "Copy Report URL"; }}, 1800);
+            }}).catch(function () {{}});
+          }}
+        }});
+        links.appendChild(copyBtn);
+
         row.appendChild(info);
         row.appendChild(links);
         box.appendChild(row);
       }});
     }}
 
+    function renderAuditList(audits) {{
+      allAudits = Array.isArray(audits) ? audits : [];
+      updateAuditKpis(allAudits);
+      renderFilteredAudits();
+    }}
+
+    function renderAuditMiniScorecard(outEl, data) {{
+      clearNode(outEl);
+      const card = document.createElement("div");
+      card.style.border = "1px solid #e2e8f0";
+      card.style.borderRadius = "10px";
+      card.style.padding = "12px 14px";
+      card.style.background = "#f8fafc";
+
+      const head = document.createElement("div");
+      head.style.display = "flex";
+      head.style.justifyContent = "space-between";
+      head.style.alignItems = "center";
+      head.style.marginBottom = "8px";
+      const hTitle = document.createElement("strong");
+      hTitle.textContent = "Score: " + safeNum(data.overall_score) + "/100";
+      const hBadge = document.createElement("span");
+      hBadge.className = gradeBadgeClass(data.grade);
+      hBadge.textContent = "Grade " + String(data.grade || "F");
+      head.appendChild(hTitle);
+      head.appendChild(hBadge);
+      card.appendChild(head);
+
+      const pillars = data.pillar_scores || {{}};
+      [["geo", "AI-Search GEO"], ["seo", "Technical SEO"], ["conversion", "Conversion"], ["wcag", "WCAG Triage"]].forEach(function (pair) {{
+        const pVal = Number.isFinite(Number(pillars[pair[0]])) ? Math.max(0, Math.min(100, Math.round(Number(pillars[pair[0]])))) : 0;
+        const row = document.createElement("div");
+        row.style.marginBottom = "6px";
+        const lbl = document.createElement("div");
+        lbl.style.display = "flex";
+        lbl.style.justifyContent = "space-between";
+        lbl.style.fontSize = "12px";
+        lbl.style.fontWeight = "600";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = pair[1];
+        const valSpan = document.createElement("span");
+        valSpan.textContent = String(pVal) + "/100";
+        lbl.appendChild(nameSpan);
+        lbl.appendChild(valSpan);
+        const track = document.createElement("div");
+        track.className = "progress-track";
+        track.style.margin = "3px 0 4px";
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = String(pVal) + "%";
+        track.appendChild(fill);
+        row.appendChild(lbl);
+        row.appendChild(track);
+        card.appendChild(row);
+      }});
+
+      const aid = encodeURIComponent(String(data.audit_id || ""));
+      const custEmail = String(data.customer_email || "").trim();
+      const zipHref = "/api/audits/" + aid + "/fixpack.zip" + (custEmail ? ("?email=" + encodeURIComponent(custEmail)) : "");
+      const links = document.createElement("div");
+      links.style.display = "flex";
+      links.style.gap = "8px";
+      links.style.flexWrap = "wrap";
+      links.style.marginTop = "10px";
+      [
+        ["HTML Report", "/api/audits/" + aid + "/report.html"],
+        ["Markdown", "/api/audits/" + aid + "/report.md"],
+        ["Fix Pack ZIP", zipHref]
+      ].forEach(function (pair) {{
+        const a = document.createElement("a");
+        a.href = pair[1];
+        a.className = "btn";
+        a.style.padding = "6px 10px";
+        a.style.fontSize = "12px";
+        a.textContent = pair[0];
+        links.appendChild(a);
+      }});
+      card.appendChild(links);
+      outEl.appendChild(card);
+    }}
+
     function renderLeads(leads) {{
       const tbody = document.getElementById("leads-tbody");
       const empty = document.getElementById("leads-empty");
+      const kpiLeads = document.getElementById("kpi-total-leads");
       clearNode(tbody);
-      if (!Array.isArray(leads) || leads.length === 0) {{
+      const count = Array.isArray(leads) ? leads.length : 0;
+      if (kpiLeads) kpiLeads.textContent = String(count);
+      if (count === 0) {{
         empty.textContent = "No widget leads captured yet.";
         return;
       }}
@@ -665,6 +1152,27 @@ def render_dashboard_html(config: Any) -> str:
 
     document.addEventListener("DOMContentLoaded", function () {{
       loadInitialState();
+      const filterInput = document.getElementById("audit-filter-input");
+      const gradeFilter = document.getElementById("audit-grade-filter");
+      if (filterInput) filterInput.addEventListener("input", renderFilteredAudits);
+      if (gradeFilter) gradeFilter.addEventListener("change", renderFilteredAudits);
+      const embedEl = document.getElementById("embed-snippet-code");
+      const copyEmbedBtn = document.getElementById("copy-embed-btn");
+      const origin = (window.location && window.location.origin) ? window.location.origin : "http://127.0.0.1:8765";
+      if (embedEl) {{
+        embedEl.textContent = "<scr" + "ipt src=\\"" + origin + "/widget.js\\" data-agency-slug=\\"default\\"></scr" + "ipt>";
+      }}
+      if (copyEmbedBtn && embedEl) {{
+        copyEmbedBtn.addEventListener("click", function () {{
+          const txt = embedEl.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {{
+            navigator.clipboard.writeText(txt).then(function () {{
+              copyEmbedBtn.textContent = "Copied!";
+              setTimeout(function () {{ copyEmbedBtn.textContent = "Copy Embed Code"; }}, 1800);
+            }}).catch(function () {{}});
+          }}
+        }});
+      }}
     }});
 
     document.getElementById("audit-form").addEventListener("submit", async function (ev) {{
@@ -690,6 +1198,7 @@ def render_dashboard_html(config: Any) -> str:
           return;
         }}
         statusEl.textContent = "Audit saved: " + data.audit_id + " (" + safeNum(data.overall_score) + "/100)";
+        renderAuditMiniScorecard(outEl, data);
         const auditsResp = await fetch("/api/audits?limit=20");
         if (auditsResp.ok) {{
           const auditsData = await auditsResp.json();

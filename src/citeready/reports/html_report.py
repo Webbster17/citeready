@@ -146,12 +146,12 @@ def render_html_report(
             "</p>"
         )
     else:
-        fix_pack_html = f"""      <h3>1. <code>llms.txt</code></h3>
-      <pre><code>{esc(res.fix_pack.llms_txt)}</code></pre>
-      <h3>2. <code>robots.txt</code> AI Crawler Patch</h3>
-      <pre><code>{esc(res.fix_pack.robots_txt_patch)}</code></pre>
-      <h3>3. <code>schema.jsonld.html</code></h3>
-      <pre><code>{esc(res.fix_pack.json_ld_html)}</code></pre>"""
+        fix_pack_html = f"""      <div class="fixpack-head"><h3>1. <code>llms.txt</code></h3><button type="button" class="copy-fixpack-btn no-print" data-target="fp-llms">Copy</button></div>
+      <pre><code id="fp-llms">{esc(res.fix_pack.llms_txt)}</code></pre>
+      <div class="fixpack-head"><h3>2. <code>robots.txt</code> AI Crawler Patch</h3><button type="button" class="copy-fixpack-btn no-print" data-target="fp-robots">Copy</button></div>
+      <pre><code id="fp-robots">{esc(res.fix_pack.robots_txt_patch)}</code></pre>
+      <div class="fixpack-head"><h3>3. <code>schema.jsonld.html</code></h3><button type="button" class="copy-fixpack-btn no-print" data-target="fp-jsonld">Copy</button></div>
+      <pre><code id="fp-jsonld">{esc(res.fix_pack.json_ld_html)}</code></pre>"""
 
     contact_html = (
         f'<div class="contact-line">Contact: {esc(b["contact_email"])}</div>'
@@ -162,6 +162,51 @@ def render_html_report(
     mode_label = (
         "Gemini AI Synthesis" if res.summary_mode == "gemini" else "Deterministic Analysis"
     )
+
+    copy_css_html = ""
+    copy_script_html = ""
+    if not fix_pack_locked:
+        copy_css_html = """    .fixpack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .fixpack-head h3 {
+      margin: 0;
+    }
+    .copy-fixpack-btn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-fixpack-btn:hover {
+      background: #e2e8f0;
+    }"""
+        copy_script_html = """  <script>
+    (function () {
+      document.querySelectorAll(".copy-fixpack-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-target") || "";
+          var el = id ? document.getElementById(id) : null;
+          if (!el) return;
+          var txt = el.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              btn.textContent = "Copied!";
+              setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+            }).catch(function () {});
+          }
+        });
+      });
+    })();
+  </script>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -439,6 +484,7 @@ def render_html_report(
       white-space: pre-wrap;
       word-break: break-word;
     }}
+{copy_css_html}
     .cta-box {{
       background: var(--brand-primary);
       color: #ffffff;
@@ -583,6 +629,7 @@ def render_html_report(
       {esc(res.disclaimer)}
     </div>
   </div>
+{copy_script_html}
 </body>
 </html>
 """
