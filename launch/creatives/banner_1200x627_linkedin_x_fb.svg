@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627" role="img" aria-label="CiteReady AI-Search, SEO, Conversion and WCAG Triage Audit Banner">
+  <defs>
+    <linearGradient id="bgGrad1200" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentGrad1200" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="627" fill="url(#bgGrad1200)"/>
+  <circle cx="1060" cy="110" r="220" fill="#2563EB" opacity="0.14"/>
+  <circle cx="140" cy="560" r="180" fill="#0EA5E9" opacity="0.10"/>
+  <rect x="64" y="54" width="230" height="36" rx="18" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1"/>
+  <text x="179" y="77" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#DBEAFE">CITEREADY &#183; 1200x627</text>
+
+  <text x="64" y="156" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" fill="#F8FAFC">Is AI Search Skipping</text>
+  <text x="64" y="214" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" fill="#60A5FA">Your High-Value Clients?</text>
+  <text x="64" y="268" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#CBD5E1">AI Overviews cut #1 organic CTR by 58%. Audit 24 signals across</text>
+  <text x="64" y="298" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#CBD5E1">GEO/AEO, Technical SEO, Conversion &amp; WCAG Triage + export Fix Packs.</text>
+
+  <rect x="64" y="344" width="220" height="84" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="84" y="376" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#93C5FD">AI-SEARCH (GEO)</text>
+  <text x="84" y="408" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">35% Weight</text>
+
+  <rect x="302" y="344" width="220" height="84" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="322" y="376" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#93C5FD">SEO &amp; CONVERSION</text>
+  <text x="322" y="408" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">50% Combined</text>
+
+  <rect x="540" y="344" width="220" height="84" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="560" y="376" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#93C5FD">WCAG TRIAGE</text>
+  <text x="560" y="408" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">15% (~30-40%)</text>
+
+  <rect x="810" y="132" width="326" height="360" rx="16" fill="#0B1220" stroke="#3B82F6" stroke-width="2"/>
+  <text x="842" y="178" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#60A5FA">READY-TO-SELL OFFERS</text>
+  <text x="842" y="230" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">$149 / $299</text>
+  <text x="842" y="260" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#CBD5E1">One-Time Audits + Fix-Pack ZIP</text>
+  <line x1="842" y1="286" x2="1104" y2="286" stroke="#1E293B" stroke-width="2"/>
+  <text x="842" y="334" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#38BDF8">$49-$199/mo</text>
+  <text x="842" y="364" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#CBD5E1">White-Label Agency SaaS &amp; Widget</text>
+  <rect x="842" y="406" width="262" height="52" rx="10" fill="url(#accentGrad1200)"/>
+  <text x="973" y="438" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Run Free 3-Check Scan</text>
+
+  <text x="64" y="574" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#94A3B8">Includes custom /llms.txt, AI robots.txt patch &amp; JSON-LD. Automated WCAG triage (~30-40% coverage) is not legal certification.</text>
+</svg>

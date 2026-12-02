@@ -1,0 +1,8 @@
+.env
+data/
+backups/
+outreach_drafts/
+outreach_output/
+__pycache__/
+*.py[cod]
+.DS_Store

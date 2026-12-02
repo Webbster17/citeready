@@ -1,0 +1,10 @@
+# CiteReady Core Runtime Dependencies
+# -----------------------------------
+# CiteReady is built 100% on the Python 3.9.6+ standard library (stdlib-only).
+# Zero third-party pip packages or Node.js dependencies are required to run
+# the HTTP server, CLI, SQLite WAL persistence, Stripe Checkout/Webhook HMAC
+# adapter, Gemini v1/interactions REST client, or the full test suite.
+
+# Optional Official SDKs (Python 3.11+ environments only, not required by CiteReady core):
+# stripe>=11.0.0
+# google-genai>=3.5.0
