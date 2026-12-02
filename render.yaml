@@ -2,19 +2,15 @@ services:
   - type: web
     name: citeready
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: "true"
     startCommand: "PYTHONPATH=src python3 -m citeready serve"
     healthCheckPath: /api/health
-    disk:
-      name: citeready-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: HOST
         value: "0.0.0.0"
       - key: CITEREADY_DB_PATH
-        value: "/var/data/citeready.db"
+        value: "./data/citeready.db"
       - key: ALLOW_PRIVATE_NETWORKS
         value: "0"
       - key: CITEREADY_REQUIRE_ENTITLEMENT
